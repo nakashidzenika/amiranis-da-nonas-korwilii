@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>საქორწილო მოსაწვევი</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #fef3c7 0%, #ffe4e6 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+        .invitation-container { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); width: 100%; max-width: 390px; min-height: 700px; border-radius: 30px; box-shadow: 0 20px 40px rgba(251, 113, 133, 0.15); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; align-items: center; border: 2px solid rgba(255, 255, 255, 0.6); padding-bottom: 20px; }
+        
+        .top-decor { width: 100%; height: 100px; display: flex; justify-content: center; align-items: center; padding-top: 25px; }
+        .wedding-ornament { width: 130px; height: auto; opacity: 0.85; }
+        .card-content { padding: 0 24px; text-align: center; width: 100%; }
+        .guest-name { font-size: 1.25rem; color: #9f1239; font-weight: bold; margin-bottom: 12px; }
+        .main-message { font-size: 0.95rem; color: #4c0519; line-height: 1.6; margin-bottom: 15px; }
+        .couple-names { font-size: 2rem; color: #1e293b; font-weight: 300; margin: 10px 0; }
+        .details-box { background: rgba(255, 255, 255, 0.6); border: 1px solid #fecdd3; border-radius: 18px; padding: 12px; margin-bottom: 15px; }
+        .detail-item { font-size: 0.95rem; color: #4f46e5; margin: 6px 0; font-weight: 500; }
+        .detail-item strong { color: #be123c; }
+        .parents-signature { font-size: 0.85rem; color: #475569; margin-bottom: 15px; }
+        
+        .rsvp-btn { display: inline-block; width: 100%; background: #25d366; color: white; text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 600; font-size: 0.95rem; margin-top: 10px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+        .map-link { display: inline-block; width: 100%; background: #be123c; color: white; text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 600; margin-top: 10px; font-size: 0.95rem; }
+        
+        .heart { position: absolute; color: rgba(225, 29, 72, 0.25); pointer-events: none; animation: flyUp 7s linear infinite; }
+        @keyframes flyUp { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-800px); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-container">
+        <div class="heart" style="left: 10%; animation-delay: 0s; font-size: 20px;">❤️</div>
+        <div class="heart" style="left: 30%; animation-delay: 2s; font-size: 30px;">💖</div>
+        <div class="heart" style="left: 70%; animation-delay: 4s; font-size: 25px;">💕</div>
+        <div class="heart" style="left: 90%; animation-delay: 1s; font-size: 22px;">💗</div>
+        
+        <div class="top-decor">
+            <svg class="wedding-ornament" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10,25 Q30,10 50,25 Q70,10 90,25" fill="none" stroke="#d4af37" stroke-width="1"/>
+                <circle cx="50" cy="25" r="3" fill="#d4af37"/>
+            </svg>
+        </div>
+
+        <div class="card-content">
+            <p class="guest-name" id="guestName">პატივცემულო სტუმარო</p>
+            <p class="main-message">გთხოვთ მობრძანდეთ ჩვენი შვილების ამირანისა და ნონას ქორწილში და გაიზიაროთ ეს დიდი სიხარული.</p>
+            <div class="couple-names">ამირანი & ნონა</div>
+            
+            <div class="details-box">
+                <div class="detail-item">📅 თარიღი: <strong>24 ივნისი</strong></div>
+                <div class="detail-item">⏰ დრო: <strong>17:00 საათი</strong></div>
+                <div class="detail-item">📍 ადგილი: <strong>დარბაზი „ლიდერი“</strong></div>
+            </div>
+
+            <p class="parents-signature">პატივისცემით, <strong>ნანული და იუსუფ ნაკაშიძეები</strong></p>
+
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1Tz-miIZM7DG61OdZRMx6GKt0SfOGXOG_RuTJsKotmi-y3Q/viewform" target="_blank" class="rsvp-btn">
+                ✅ დავადასტურო მოსვლა
+            </a>
+
+            <a href="https://maps.app.goo.gl/UzCo4ATPhdCtBzJUA" target="_blank" class="map-link">
+💝 იხილეთ დარბაზი „ლიდერი“ რუკაზე
+
+</a>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // სკრიპტი რომელიც ლინკიდან იღებს სახელს
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('name');
+        if (name) {
+            document.getElementById('guestName').innerText = "პატივცემულო " + name;
+        }
+    </script>
+</body>
+</html>
